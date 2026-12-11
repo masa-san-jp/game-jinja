@@ -4,7 +4,7 @@
 
 ## 動かし方
 
-GX10（NVIDIA GB10）上で ollama に gpt-oss:120b / gpt-oss:20b がある前提。
+GX10（NVIDIA GB10）上で ollama に gpt-oss:20b / gpt-oss:20b がある前提。
 
 ```bash
 # 1) 推奨: 両モデルを温めてから起動（120b設計+20b実装≈36s）

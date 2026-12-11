@@ -2,7 +2,7 @@
 """genfast — 1 分以内のライブ・ゲーム生成（ゲーム神社）。
 
 その場で考える(=ライブ生成)を主軸に、spec §6 の高速パイプラインで作る:
-  1. 設計: gpt-oss:120b に「短い game-spec」を作らせる（発想だけ・出力を絞る）
+  1. 設計: gpt-oss:20b に「短い game-spec」を作らせる（発想だけ・出力を絞る）
   2. 実装: gpt-oss:20b が単一 HTML を 1 パスで書く（テスト修正ループは回さない）
   3. 構文: node --check で JS 構文のみ確認（無ければスキップ）
 
@@ -11,7 +11,7 @@
 
 Env:
   OLLAMA_URL    default http://localhost:11434   (本番は GX10 のアドレス)
-  DESIGN_MODEL  default gpt-oss:120b
+  DESIGN_MODEL  default gpt-oss:20b
   BUILD_MODEL   default gpt-oss:20b
 """
 import json
@@ -23,7 +23,7 @@ import time
 import urllib.request
 
 OLLAMA = os.environ.get("OLLAMA_URL", "http://localhost:11434")
-DESIGN_MODEL = os.environ.get("DESIGN_MODEL", "gpt-oss:120b")
+DESIGN_MODEL = os.environ.get("DESIGN_MODEL", "gpt-oss:20b")
 BUILD_MODEL = os.environ.get("BUILD_MODEL", "gpt-oss:20b")
 KEEP_ALIVE = os.environ.get("OLLAMA_KEEP_ALIVE", "30m")
 # gpt-oss は reasoning モデル。effort=low で思考トークンを削り 1 分以内に収める(GX10実測:
